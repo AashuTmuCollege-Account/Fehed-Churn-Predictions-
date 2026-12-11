@@ -1,0 +1,148 @@
+{
+  "overview": {
+    "total_customers": 7029,
+    "churned_customers": 2181,
+    "retained_customers": 4848,
+    "churn_rate_pct": 31.03,
+    "avg_tenure_months": 31.3,
+    "avg_monthly_charges": 64.76,
+    "total_mrr": 455218.56,
+    "mrr_churned": 168635.36
+  },
+  "by_contract": [
+    {
+      "label": "Month-to-month",
+      "total": 3857,
+      "churned": 2012,
+      "retained": 1845,
+      "churn_rate": 52.2
+    },
+    {
+      "label": "One year",
+      "total": 1437,
+      "churned": 132,
+      "retained": 1305,
+      "churn_rate": 9.2
+    },
+    {
+      "label": "Two year",
+      "total": 1735,
+      "churned": 37,
+      "retained": 1698,
+      "churn_rate": 2.1
+    }
+  ],
+  "by_tenure": [
+    {
+      "label": "0-12 mo",
+      "total": 2100,
+      "churned": 1254,
+      "churn_rate": 59.7,
+      "avg_charges": 64.83
+    },
+    {
+      "label": "13-24 mo",
+      "total": 1162,
+      "churned": 542,
+      "churn_rate": 46.6,
+      "avg_charges": 64.72
+    },
+    {
+      "label": "25-48 mo",
+      "total": 1783,
+      "churned": 312,
+      "churn_rate": 17.5,
+      "avg_charges": 64.68
+    },
+    {
+      "label": "49-72 mo",
+      "total": 1984,
+      "churned": 73,
+      "churn_rate": 3.7,
+      "avg_charges": 64.79
+    }
+  ],
+  "monthly_charges_hist": [
+    {
+      "range": "\u20b915-\u20b930",
+      "churned": 82,
+      "retained": 1365
+    },
+    {
+      "range": "\u20b930-\u20b945",
+      "churned": 46,
+      "retained": 177
+    },
+    {
+      "range": "\u20b945-\u20b960",
+      "churned": 241,
+      "retained": 624
+    },
+    {
+      "range": "\u20b960-\u20b975",
+      "churned": 489,
+      "retained": 1044
+    },
+    {
+      "range": "\u20b975-\u20b990",
+      "churned": 678,
+      "retained": 930
+    },
+    {
+      "range": "\u20b990-\u20b9105",
+      "churned": 591,
+      "retained": 636
+    },
+    {
+      "range": "\u20b9105-\u20b9120",
+      "churned": 54,
+      "retained": 72
+    }
+  ],
+  "by_payment": [
+    {
+      "label": "Electronic check",
+      "total": 2326,
+      "churned": 1085,
+      "churn_rate": 46.6
+    },
+    {
+      "label": "Mailed check",
+      "total": 1563,
+      "churned": 436,
+      "churn_rate": 27.9
+    },
+    {
+      "label": "Bank transfer (automatic)",
+      "total": 1623,
+      "churned": 354,
+      "churn_rate": 21.8
+    },
+    {
+      "label": "Credit card (automatic)",
+      "total": 1517,
+      "churned": 306,
+      "churn_rate": 20.2
+    }
+  ],
+  "by_internet": [
+    {
+      "label": "Fiber optic",
+      "total": 3089,
+      "churned": 1390,
+      "churn_rate": 45.0
+    },
+    {
+      "label": "DSL",
+      "total": 2445,
+      "churned": 709,
+      "churn_rate": 29.0
+    },
+    {
+      "label": "No",
+      "total": 1495,
+      "churned": 82,
+      "churn_rate": 5.5
+    }
+  ]
+}

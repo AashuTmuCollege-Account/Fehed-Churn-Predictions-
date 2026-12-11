@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Local uploads & OS noise
+data/uploads/
+.DS_Store
+Thumbs.db
+*.log

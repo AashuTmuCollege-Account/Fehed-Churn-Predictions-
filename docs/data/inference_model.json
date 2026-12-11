@@ -1,0 +1,246 @@
+{
+  "model_key": "logistic_regression",
+  "model_label": "Logistic Regression",
+  "numeric_features": [
+    "SeniorCitizen",
+    "tenure",
+    "MonthlyCharges",
+    "TotalCharges"
+  ],
+  "numeric_medians": [
+    0.0,
+    28.0,
+    68.93,
+    1353.79
+  ],
+  "numeric_means": [
+    0.1584563400320114,
+    31.13889382891695,
+    64.56198648408322,
+    2004.8750275653565
+  ],
+  "numeric_scales": [
+    0.36516835615325566,
+    22.68094991111795,
+    26.645288710036876,
+    1773.4640829913012
+  ],
+  "categorical_features": [
+    "gender",
+    "Partner",
+    "Dependents",
+    "PhoneService",
+    "MultipleLines",
+    "InternetService",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "Contract",
+    "PaperlessBilling",
+    "PaymentMethod"
+  ],
+  "categorical_defaults": [
+    "Male",
+    "No",
+    "No",
+    "Yes",
+    "No",
+    "Fiber optic",
+    "No",
+    "No",
+    "No",
+    "No",
+    "No",
+    "Yes",
+    "Month-to-month",
+    "Yes",
+    "Electronic check"
+  ],
+  "categorical_categories": [
+    [
+      "Female",
+      "Male"
+    ],
+    [
+      "No",
+      "Yes"
+    ],
+    [
+      "No",
+      "Yes"
+    ],
+    [
+      "No",
+      "Yes"
+    ],
+    [
+      "No",
+      "No phone service",
+      "Yes"
+    ],
+    [
+      "DSL",
+      "Fiber optic",
+      "No"
+    ],
+    [
+      "No",
+      "No internet service",
+      "Yes"
+    ],
+    [
+      "No",
+      "No internet service",
+      "Yes"
+    ],
+    [
+      "No",
+      "No internet service",
+      "Yes"
+    ],
+    [
+      "No",
+      "No internet service",
+      "Yes"
+    ],
+    [
+      "No",
+      "No internet service",
+      "Yes"
+    ],
+    [
+      "No",
+      "No internet service",
+      "Yes"
+    ],
+    [
+      "Month-to-month",
+      "One year",
+      "Two year"
+    ],
+    [
+      "No",
+      "Yes"
+    ],
+    [
+      "Bank transfer (automatic)",
+      "Credit card (automatic)",
+      "Electronic check",
+      "Mailed check"
+    ]
+  ],
+  "coef": [
+    0.1644563274900492,
+    -1.5475425247713128,
+    1.1223736069511225,
+    0.40529293011813844,
+    -0.22152103002870902,
+    -0.13509758662379942,
+    -0.14526448247073562,
+    -0.21135413418177093,
+    0.051823505536663324,
+    -0.408442122189172,
+    0.002803731680824397,
+    -0.359422348333336,
+    -0.13244766752799636,
+    0.002803731680824397,
+    -0.22697468080533775,
+    -0.14045207544767777,
+    -0.060496820378336376,
+    -0.15566972082650118,
+    0.26013693268436977,
+    -0.15566972082650118,
+    -0.4610858285103755,
+    0.004628629614225009,
+    -0.15566972082650118,
+    -0.20557752544023386,
+    0.018996209669476866,
+    -0.15566972082650118,
+    -0.21994510549548546,
+    0.2139680582761816,
+    -0.15566972082650118,
+    -0.41491695410218954,
+    -0.050081876164369245,
+    -0.15566972082650118,
+    -0.1508670196616402,
+    -0.14391729111878884,
+    -0.15566972082650118,
+    -0.057031604707219206,
+    1.3761992694414082,
+    -0.38772832369595245,
+    -1.3450895623979586,
+    -0.31802602519889545,
+    -0.0385925914536074,
+    -0.21646626061386884,
+    -0.17163442119598768,
+    0.3404606434809478,
+    -0.30897857832359904
+  ],
+  "intercept": -0.5248691393150788,
+  "neutral_baseline": {
+    "gender": "Female",
+    "SeniorCitizen": 0,
+    "Partner": "Yes",
+    "Dependents": "No",
+    "tenure": 30,
+    "PhoneService": "Yes",
+    "MultipleLines": "No",
+    "InternetService": "DSL",
+    "OnlineSecurity": "Yes",
+    "OnlineBackup": "Yes",
+    "DeviceProtection": "Yes",
+    "TechSupport": "Yes",
+    "StreamingTV": "No",
+    "StreamingMovies": "No",
+    "Contract": "One year",
+    "PaperlessBilling": "No",
+    "PaymentMethod": "Bank transfer (automatic)",
+    "MonthlyCharges": 58.0,
+    "TotalCharges": 1740.0
+  },
+  "readable_names": {
+    "SeniorCitizen": "Senior Citizen",
+    "tenure": "Customer Tenure",
+    "MonthlyCharges": "Monthly Charges",
+    "TotalCharges": "Total Charges",
+    "gender": "Gender",
+    "Partner": "Partner Status",
+    "Dependents": "Dependents",
+    "PhoneService": "Phone Service",
+    "MultipleLines": "Multiple Lines",
+    "InternetService": "Internet Service",
+    "OnlineSecurity": "Online Security",
+    "OnlineBackup": "Online Backup",
+    "DeviceProtection": "Device Protection",
+    "TechSupport": "Tech Support",
+    "StreamingTV": "Streaming TV",
+    "StreamingMovies": "Streaming Movies",
+    "Contract": "Contract Type",
+    "PaperlessBilling": "Paperless Billing",
+    "PaymentMethod": "Payment Method"
+  },
+  "all_features": [
+    "SeniorCitizen",
+    "tenure",
+    "MonthlyCharges",
+    "TotalCharges",
+    "gender",
+    "Partner",
+    "Dependents",
+    "PhoneService",
+    "MultipleLines",
+    "InternetService",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "Contract",
+    "PaperlessBilling",
+    "PaymentMethod"
+  ]
+}

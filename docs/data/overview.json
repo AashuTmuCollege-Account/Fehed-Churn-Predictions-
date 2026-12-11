@@ -1,0 +1,1431 @@
+{
+  "report": {
+    "generated_at": "2026-12-11T07:08:10.053692+00:00",
+    "best_model": "logistic_regression",
+    "audit": {
+      "raw_rows": 7043,
+      "cleaned_rows": 7029,
+      "duplicates_removed": 14,
+      "missing_values_detected": 11,
+      "missing_by_column": {
+        "TotalCharges": 11
+      },
+      "imputation_strategy": "Median (fitted strictly on training fold to prevent leakage)",
+      "categorical_encoding": "OneHotEncoder(handle_unknown='ignore')",
+      "numeric_scaling": "StandardScaler",
+      "train_rows": 5623,
+      "test_rows": 1406,
+      "test_size": 0.2
+    },
+    "models": {
+      "logistic_regression": {
+        "key": "logistic_regression",
+        "label": "Logistic Regression",
+        "role": "Linear Probabilistic Baseline",
+        "accuracy": 0.8606,
+        "precision": 0.7667,
+        "recall": 0.7913,
+        "f1_score": 0.7788,
+        "roc_auc": 0.9193,
+        "cv_f1_mean": 0.7573,
+        "cv_f1_std": 0.0169,
+        "confusion_matrix": {
+          "tn": 865,
+          "fp": 105,
+          "fn": 91,
+          "tp": 345
+        },
+        "roc_curve": [
+          {
+            "fpr": 0.0,
+            "tpr": 0.0
+          },
+          {
+            "fpr": 0.0052,
+            "tpr": 0.1078
+          },
+          {
+            "fpr": 0.0113,
+            "tpr": 0.2294
+          },
+          {
+            "fpr": 0.0186,
+            "tpr": 0.3096
+          },
+          {
+            "fpr": 0.0247,
+            "tpr": 0.3899
+          },
+          {
+            "fpr": 0.034,
+            "tpr": 0.4977
+          },
+          {
+            "fpr": 0.0433,
+            "tpr": 0.594
+          },
+          {
+            "fpr": 0.0505,
+            "tpr": 0.6216
+          },
+          {
+            "fpr": 0.0701,
+            "tpr": 0.6445
+          },
+          {
+            "fpr": 0.0784,
+            "tpr": 0.7271
+          },
+          {
+            "fpr": 0.0948,
+            "tpr": 0.75
+          },
+          {
+            "fpr": 0.1062,
+            "tpr": 0.7913
+          },
+          {
+            "fpr": 0.1175,
+            "tpr": 0.8165
+          },
+          {
+            "fpr": 0.132,
+            "tpr": 0.8326
+          },
+          {
+            "fpr": 0.1577,
+            "tpr": 0.8555
+          },
+          {
+            "fpr": 0.1753,
+            "tpr": 0.8739
+          },
+          {
+            "fpr": 0.1969,
+            "tpr": 0.8899
+          },
+          {
+            "fpr": 0.2175,
+            "tpr": 0.906
+          },
+          {
+            "fpr": 0.2639,
+            "tpr": 0.9197
+          },
+          {
+            "fpr": 0.3021,
+            "tpr": 0.9358
+          },
+          {
+            "fpr": 0.3423,
+            "tpr": 0.9495
+          },
+          {
+            "fpr": 0.4021,
+            "tpr": 0.9679
+          },
+          {
+            "fpr": 0.5113,
+            "tpr": 0.9839
+          },
+          {
+            "fpr": 1.0,
+            "tpr": 1.0
+          }
+        ],
+        "threshold_sweep": [
+          {
+            "threshold": 0.2,
+            "accuracy": 0.7994,
+            "precision": 0.6192,
+            "recall": 0.9174,
+            "f1": 0.7394,
+            "tp": 400,
+            "fp": 246,
+            "fn": 36,
+            "tn": 724
+          },
+          {
+            "threshold": 0.25,
+            "accuracy": 0.8201,
+            "precision": 0.6507,
+            "recall": 0.906,
+            "f1": 0.7574,
+            "tp": 395,
+            "fp": 212,
+            "fn": 41,
+            "tn": 758
+          },
+          {
+            "threshold": 0.3,
+            "accuracy": 0.83,
+            "precision": 0.6725,
+            "recall": 0.8807,
+            "f1": 0.7627,
+            "tp": 384,
+            "fp": 187,
+            "fn": 52,
+            "tn": 783
+          },
+          {
+            "threshold": 0.35,
+            "accuracy": 0.8457,
+            "precision": 0.707,
+            "recall": 0.8578,
+            "f1": 0.7751,
+            "tp": 374,
+            "fp": 155,
+            "fn": 62,
+            "tn": 815
+          },
+          {
+            "threshold": 0.4,
+            "accuracy": 0.8528,
+            "precision": 0.7267,
+            "recall": 0.8417,
+            "f1": 0.78,
+            "tp": 367,
+            "fp": 138,
+            "fn": 69,
+            "tn": 832
+          },
+          {
+            "threshold": 0.45,
+            "accuracy": 0.8599,
+            "precision": 0.7484,
+            "recall": 0.8257,
+            "f1": 0.7852,
+            "tp": 360,
+            "fp": 121,
+            "fn": 76,
+            "tn": 849
+          },
+          {
+            "threshold": 0.5,
+            "accuracy": 0.8606,
+            "precision": 0.7667,
+            "recall": 0.7913,
+            "f1": 0.7788,
+            "tp": 345,
+            "fp": 105,
+            "fn": 91,
+            "tn": 865
+          },
+          {
+            "threshold": 0.55,
+            "accuracy": 0.8578,
+            "precision": 0.7823,
+            "recall": 0.75,
+            "f1": 0.7658,
+            "tp": 327,
+            "fp": 91,
+            "fn": 109,
+            "tn": 879
+          },
+          {
+            "threshold": 0.6,
+            "accuracy": 0.8606,
+            "precision": 0.8109,
+            "recall": 0.7179,
+            "f1": 0.7616,
+            "tp": 313,
+            "fp": 73,
+            "fn": 123,
+            "tn": 897
+          },
+          {
+            "threshold": 0.65,
+            "accuracy": 0.8421,
+            "precision": 0.8092,
+            "recall": 0.6422,
+            "f1": 0.7161,
+            "tp": 280,
+            "fp": 66,
+            "fn": 156,
+            "tn": 904
+          },
+          {
+            "threshold": 0.7,
+            "accuracy": 0.845,
+            "precision": 0.8586,
+            "recall": 0.5986,
+            "f1": 0.7054,
+            "tp": 261,
+            "fp": 43,
+            "fn": 175,
+            "tn": 927
+          },
+          {
+            "threshold": 0.75,
+            "accuracy": 0.8193,
+            "precision": 0.8699,
+            "recall": 0.4908,
+            "f1": 0.6276,
+            "tp": 214,
+            "fp": 32,
+            "fn": 222,
+            "tn": 938
+          },
+          {
+            "threshold": 0.8,
+            "accuracy": 0.7852,
+            "precision": 0.8722,
+            "recall": 0.3601,
+            "f1": 0.5097,
+            "tp": 157,
+            "fp": 23,
+            "fn": 279,
+            "tn": 947
+          }
+        ],
+        "feature_importance": [
+          {
+            "feature": "Customer Tenure",
+            "importance_pct": 11.78
+          },
+          {
+            "feature": "Contract Type: Month-to-month",
+            "importance_pct": 10.48
+          },
+          {
+            "feature": "Contract Type: Two year",
+            "importance_pct": 10.24
+          },
+          {
+            "feature": "Monthly Charges",
+            "importance_pct": 8.55
+          },
+          {
+            "feature": "Online Security: Yes",
+            "importance_pct": 3.51
+          },
+          {
+            "feature": "Tech Support: Yes",
+            "importance_pct": 3.16
+          },
+          {
+            "feature": "Dependents: Yes",
+            "importance_pct": 3.11
+          },
+          {
+            "feature": "Total Charges",
+            "importance_pct": 3.09
+          },
+          {
+            "feature": "Contract Type: One year",
+            "importance_pct": 2.95
+          },
+          {
+            "feature": "Phone Service: Yes",
+            "importance_pct": 2.74
+          }
+        ]
+      },
+      "decision_tree": {
+        "key": "decision_tree",
+        "label": "Decision Tree",
+        "role": "Interpretable Rule-Based Classifier",
+        "accuracy": 0.8364,
+        "precision": 0.7012,
+        "recall": 0.8234,
+        "f1_score": 0.7574,
+        "roc_auc": 0.8972,
+        "cv_f1_mean": 0.7393,
+        "cv_f1_std": 0.0214,
+        "confusion_matrix": {
+          "tn": 817,
+          "fp": 153,
+          "fn": 77,
+          "tp": 359
+        },
+        "roc_curve": [
+          {
+            "fpr": 0.0,
+            "tpr": 0.0
+          },
+          {
+            "fpr": 0.0175,
+            "tpr": 0.2798
+          },
+          {
+            "fpr": 0.0361,
+            "tpr": 0.3532
+          },
+          {
+            "fpr": 0.0495,
+            "tpr": 0.5367
+          },
+          {
+            "fpr": 0.0876,
+            "tpr": 0.6261
+          },
+          {
+            "fpr": 0.1577,
+            "tpr": 0.8234
+          },
+          {
+            "fpr": 0.1629,
+            "tpr": 0.8349
+          },
+          {
+            "fpr": 0.1773,
+            "tpr": 0.8417
+          },
+          {
+            "fpr": 0.1887,
+            "tpr": 0.8463
+          },
+          {
+            "fpr": 0.199,
+            "tpr": 0.8807
+          },
+          {
+            "fpr": 0.2278,
+            "tpr": 0.8968
+          },
+          {
+            "fpr": 0.2412,
+            "tpr": 0.8991
+          },
+          {
+            "fpr": 0.2526,
+            "tpr": 0.9037
+          },
+          {
+            "fpr": 0.2825,
+            "tpr": 0.9197
+          },
+          {
+            "fpr": 0.2979,
+            "tpr": 0.9266
+          },
+          {
+            "fpr": 0.3423,
+            "tpr": 0.9358
+          },
+          {
+            "fpr": 0.3608,
+            "tpr": 0.9427
+          },
+          {
+            "fpr": 0.3979,
+            "tpr": 0.9518
+          },
+          {
+            "fpr": 0.4402,
+            "tpr": 0.9564
+          },
+          {
+            "fpr": 0.4794,
+            "tpr": 0.9725
+          },
+          {
+            "fpr": 0.5031,
+            "tpr": 0.9725
+          },
+          {
+            "fpr": 0.6175,
+            "tpr": 0.9794
+          },
+          {
+            "fpr": 0.6381,
+            "tpr": 0.9817
+          },
+          {
+            "fpr": 1.0,
+            "tpr": 1.0
+          }
+        ],
+        "threshold_sweep": [
+          {
+            "threshold": 0.2,
+            "accuracy": 0.7959,
+            "precision": 0.6166,
+            "recall": 0.9037,
+            "f1": 0.733,
+            "tp": 394,
+            "fp": 245,
+            "fn": 42,
+            "tn": 725
+          },
+          {
+            "threshold": 0.25,
+            "accuracy": 0.8023,
+            "precision": 0.6262,
+            "recall": 0.8991,
+            "f1": 0.7382,
+            "tp": 392,
+            "fp": 234,
+            "fn": 44,
+            "tn": 736
+          },
+          {
+            "threshold": 0.3,
+            "accuracy": 0.8115,
+            "precision": 0.6395,
+            "recall": 0.8991,
+            "f1": 0.7474,
+            "tp": 392,
+            "fp": 221,
+            "fn": 44,
+            "tn": 749
+          },
+          {
+            "threshold": 0.35,
+            "accuracy": 0.8272,
+            "precision": 0.6714,
+            "recall": 0.867,
+            "f1": 0.7568,
+            "tp": 378,
+            "fp": 185,
+            "fn": 58,
+            "tn": 785
+          },
+          {
+            "threshold": 0.4,
+            "accuracy": 0.8286,
+            "precision": 0.6809,
+            "recall": 0.8417,
+            "f1": 0.7528,
+            "tp": 367,
+            "fp": 172,
+            "fn": 69,
+            "tn": 798
+          },
+          {
+            "threshold": 0.45,
+            "accuracy": 0.835,
+            "precision": 0.6977,
+            "recall": 0.8257,
+            "f1": 0.7563,
+            "tp": 360,
+            "fp": 156,
+            "fn": 76,
+            "tn": 814
+          },
+          {
+            "threshold": 0.5,
+            "accuracy": 0.8364,
+            "precision": 0.7012,
+            "recall": 0.8234,
+            "f1": 0.7574,
+            "tp": 359,
+            "fp": 153,
+            "fn": 77,
+            "tn": 817
+          },
+          {
+            "threshold": 0.55,
+            "accuracy": 0.8265,
+            "precision": 0.7567,
+            "recall": 0.6491,
+            "f1": 0.6988,
+            "tp": 283,
+            "fp": 91,
+            "fn": 153,
+            "tn": 879
+          },
+          {
+            "threshold": 0.6,
+            "accuracy": 0.8265,
+            "precision": 0.7567,
+            "recall": 0.6491,
+            "f1": 0.6988,
+            "tp": 283,
+            "fp": 91,
+            "fn": 153,
+            "tn": 879
+          },
+          {
+            "threshold": 0.65,
+            "accuracy": 0.8222,
+            "precision": 0.8298,
+            "recall": 0.5367,
+            "f1": 0.6518,
+            "tp": 234,
+            "fp": 48,
+            "fn": 202,
+            "tn": 922
+          },
+          {
+            "threshold": 0.7,
+            "accuracy": 0.8222,
+            "precision": 0.8298,
+            "recall": 0.5367,
+            "f1": 0.6518,
+            "tp": 234,
+            "fp": 48,
+            "fn": 202,
+            "tn": 922
+          },
+          {
+            "threshold": 0.75,
+            "accuracy": 0.7745,
+            "precision": 0.8148,
+            "recall": 0.3532,
+            "f1": 0.4928,
+            "tp": 154,
+            "fp": 35,
+            "fn": 282,
+            "tn": 935
+          },
+          {
+            "threshold": 0.8,
+            "accuracy": 0.7738,
+            "precision": 0.8278,
+            "recall": 0.3417,
+            "f1": 0.4838,
+            "tp": 149,
+            "fp": 31,
+            "fn": 287,
+            "tn": 939
+          }
+        ],
+        "feature_importance": [
+          {
+            "feature": "Contract Type: Month-to-month",
+            "importance_pct": 52.05
+          },
+          {
+            "feature": "Monthly Charges",
+            "importance_pct": 27.4
+          },
+          {
+            "feature": "Customer Tenure",
+            "importance_pct": 11.4
+          },
+          {
+            "feature": "Internet Service: DSL",
+            "importance_pct": 3.92
+          },
+          {
+            "feature": "Device Protection: No",
+            "importance_pct": 1.03
+          },
+          {
+            "feature": "Total Charges",
+            "importance_pct": 0.82
+          },
+          {
+            "feature": "Dependents: Yes",
+            "importance_pct": 0.71
+          },
+          {
+            "feature": "Streaming Movies: Yes",
+            "importance_pct": 0.69
+          },
+          {
+            "feature": "Payment Method: Electronic check",
+            "importance_pct": 0.68
+          },
+          {
+            "feature": "Dependents: No",
+            "importance_pct": 0.35
+          }
+        ]
+      },
+      "random_forest": {
+        "key": "random_forest",
+        "label": "Random Forest",
+        "role": "Bagged Decision Tree Ensemble",
+        "accuracy": 0.8542,
+        "precision": 0.7561,
+        "recall": 0.7821,
+        "f1_score": 0.7689,
+        "roc_auc": 0.9148,
+        "cv_f1_mean": 0.7436,
+        "cv_f1_std": 0.0212,
+        "confusion_matrix": {
+          "tn": 860,
+          "fp": 110,
+          "fn": 95,
+          "tp": 341
+        },
+        "roc_curve": [
+          {
+            "fpr": 0.0,
+            "tpr": 0.0
+          },
+          {
+            "fpr": 0.0062,
+            "tpr": 0.117
+          },
+          {
+            "fpr": 0.0124,
+            "tpr": 0.2179
+          },
+          {
+            "fpr": 0.0216,
+            "tpr": 0.3188
+          },
+          {
+            "fpr": 0.0289,
+            "tpr": 0.4243
+          },
+          {
+            "fpr": 0.0371,
+            "tpr": 0.5115
+          },
+          {
+            "fpr": 0.0443,
+            "tpr": 0.5849
+          },
+          {
+            "fpr": 0.0567,
+            "tpr": 0.6078
+          },
+          {
+            "fpr": 0.0691,
+            "tpr": 0.6674
+          },
+          {
+            "fpr": 0.0773,
+            "tpr": 0.711
+          },
+          {
+            "fpr": 0.0918,
+            "tpr": 0.7339
+          },
+          {
+            "fpr": 0.1021,
+            "tpr": 0.7706
+          },
+          {
+            "fpr": 0.1206,
+            "tpr": 0.7936
+          },
+          {
+            "fpr": 0.134,
+            "tpr": 0.8211
+          },
+          {
+            "fpr": 0.1526,
+            "tpr": 0.8394
+          },
+          {
+            "fpr": 0.1701,
+            "tpr": 0.8693
+          },
+          {
+            "fpr": 0.1969,
+            "tpr": 0.8922
+          },
+          {
+            "fpr": 0.2309,
+            "tpr": 0.906
+          },
+          {
+            "fpr": 0.2536,
+            "tpr": 0.9243
+          },
+          {
+            "fpr": 0.3227,
+            "tpr": 0.9404
+          },
+          {
+            "fpr": 0.366,
+            "tpr": 0.961
+          },
+          {
+            "fpr": 0.5216,
+            "tpr": 0.9748
+          },
+          {
+            "fpr": 0.6773,
+            "tpr": 0.9908
+          },
+          {
+            "fpr": 1.0,
+            "tpr": 1.0
+          }
+        ],
+        "threshold_sweep": [
+          {
+            "threshold": 0.2,
+            "accuracy": 0.7895,
+            "precision": 0.6045,
+            "recall": 0.9289,
+            "f1": 0.7324,
+            "tp": 405,
+            "fp": 265,
+            "fn": 31,
+            "tn": 705
+          },
+          {
+            "threshold": 0.25,
+            "accuracy": 0.8129,
+            "precision": 0.6402,
+            "recall": 0.906,
+            "f1": 0.7502,
+            "tp": 395,
+            "fp": 222,
+            "fn": 41,
+            "tn": 748
+          },
+          {
+            "threshold": 0.3,
+            "accuracy": 0.8265,
+            "precision": 0.6633,
+            "recall": 0.8945,
+            "f1": 0.7617,
+            "tp": 390,
+            "fp": 198,
+            "fn": 46,
+            "tn": 772
+          },
+          {
+            "threshold": 0.35,
+            "accuracy": 0.8407,
+            "precision": 0.6913,
+            "recall": 0.8784,
+            "f1": 0.7737,
+            "tp": 383,
+            "fp": 171,
+            "fn": 53,
+            "tn": 799
+          },
+          {
+            "threshold": 0.4,
+            "accuracy": 0.8457,
+            "precision": 0.7086,
+            "recall": 0.8532,
+            "f1": 0.7742,
+            "tp": 372,
+            "fp": 153,
+            "fn": 64,
+            "tn": 817
+          },
+          {
+            "threshold": 0.45,
+            "accuracy": 0.8492,
+            "precision": 0.724,
+            "recall": 0.8303,
+            "f1": 0.7735,
+            "tp": 362,
+            "fp": 138,
+            "fn": 74,
+            "tn": 832
+          },
+          {
+            "threshold": 0.5,
+            "accuracy": 0.8542,
+            "precision": 0.7561,
+            "recall": 0.7821,
+            "f1": 0.7689,
+            "tp": 341,
+            "fp": 110,
+            "fn": 95,
+            "tn": 860
+          },
+          {
+            "threshold": 0.55,
+            "accuracy": 0.8549,
+            "precision": 0.7857,
+            "recall": 0.7317,
+            "f1": 0.7577,
+            "tp": 319,
+            "fp": 87,
+            "fn": 117,
+            "tn": 883
+          },
+          {
+            "threshold": 0.6,
+            "accuracy": 0.8492,
+            "precision": 0.8111,
+            "recall": 0.6697,
+            "f1": 0.7337,
+            "tp": 292,
+            "fp": 68,
+            "fn": 144,
+            "tn": 902
+          },
+          {
+            "threshold": 0.65,
+            "accuracy": 0.8385,
+            "precision": 0.8449,
+            "recall": 0.5872,
+            "f1": 0.6928,
+            "tp": 256,
+            "fp": 47,
+            "fn": 180,
+            "tn": 923
+          },
+          {
+            "threshold": 0.7,
+            "accuracy": 0.8229,
+            "precision": 0.8696,
+            "recall": 0.5046,
+            "f1": 0.6386,
+            "tp": 220,
+            "fp": 33,
+            "fn": 216,
+            "tn": 937
+          },
+          {
+            "threshold": 0.75,
+            "accuracy": 0.7916,
+            "precision": 0.8705,
+            "recall": 0.3853,
+            "f1": 0.5342,
+            "tp": 168,
+            "fp": 25,
+            "fn": 268,
+            "tn": 945
+          },
+          {
+            "threshold": 0.8,
+            "accuracy": 0.7525,
+            "precision": 0.8667,
+            "recall": 0.2385,
+            "f1": 0.3741,
+            "tp": 104,
+            "fp": 16,
+            "fn": 332,
+            "tn": 954
+          }
+        ],
+        "feature_importance": [
+          {
+            "feature": "Customer Tenure",
+            "importance_pct": 18.46
+          },
+          {
+            "feature": "Contract Type: Month-to-month",
+            "importance_pct": 17.63
+          },
+          {
+            "feature": "Total Charges",
+            "importance_pct": 11.88
+          },
+          {
+            "feature": "Monthly Charges",
+            "importance_pct": 7.31
+          },
+          {
+            "feature": "Contract Type: Two year",
+            "importance_pct": 6.06
+          },
+          {
+            "feature": "Internet Service: Fiber optic",
+            "importance_pct": 3.44
+          },
+          {
+            "feature": "Contract Type: One year",
+            "importance_pct": 3.25
+          },
+          {
+            "feature": "Internet Service: No",
+            "importance_pct": 2.97
+          },
+          {
+            "feature": "Streaming Movies: No internet service",
+            "importance_pct": 2.55
+          },
+          {
+            "feature": "Streaming TV: No internet service",
+            "importance_pct": 2.29
+          }
+        ]
+      },
+      "gradient_boosting": {
+        "key": "gradient_boosting",
+        "label": "Gradient Boosting",
+        "role": "HistGradientBoosting (Future Scope)",
+        "accuracy": 0.8528,
+        "precision": 0.7495,
+        "recall": 0.789,
+        "f1_score": 0.7687,
+        "roc_auc": 0.9085,
+        "cv_f1_mean": 0.7335,
+        "cv_f1_std": 0.0173,
+        "confusion_matrix": {
+          "tn": 855,
+          "fp": 115,
+          "fn": 92,
+          "tp": 344
+        },
+        "roc_curve": [
+          {
+            "fpr": 0.0,
+            "tpr": 0.0
+          },
+          {
+            "fpr": 0.0072,
+            "tpr": 0.1422
+          },
+          {
+            "fpr": 0.0155,
+            "tpr": 0.2362
+          },
+          {
+            "fpr": 0.0237,
+            "tpr": 0.3119
+          },
+          {
+            "fpr": 0.0309,
+            "tpr": 0.3716
+          },
+          {
+            "fpr": 0.0392,
+            "tpr": 0.4839
+          },
+          {
+            "fpr": 0.0474,
+            "tpr": 0.5528
+          },
+          {
+            "fpr": 0.0608,
+            "tpr": 0.6078
+          },
+          {
+            "fpr": 0.0711,
+            "tpr": 0.6376
+          },
+          {
+            "fpr": 0.0773,
+            "tpr": 0.6628
+          },
+          {
+            "fpr": 0.0897,
+            "tpr": 0.6927
+          },
+          {
+            "fpr": 0.1041,
+            "tpr": 0.7523
+          },
+          {
+            "fpr": 0.1186,
+            "tpr": 0.7867
+          },
+          {
+            "fpr": 0.133,
+            "tpr": 0.8234
+          },
+          {
+            "fpr": 0.1598,
+            "tpr": 0.8417
+          },
+          {
+            "fpr": 0.1887,
+            "tpr": 0.867
+          },
+          {
+            "fpr": 0.2124,
+            "tpr": 0.8876
+          },
+          {
+            "fpr": 0.2557,
+            "tpr": 0.9037
+          },
+          {
+            "fpr": 0.2794,
+            "tpr": 0.922
+          },
+          {
+            "fpr": 0.3216,
+            "tpr": 0.9358
+          },
+          {
+            "fpr": 0.3588,
+            "tpr": 0.9564
+          },
+          {
+            "fpr": 0.4495,
+            "tpr": 0.9702
+          },
+          {
+            "fpr": 0.599,
+            "tpr": 0.9862
+          },
+          {
+            "fpr": 1.0,
+            "tpr": 1.0
+          }
+        ],
+        "threshold_sweep": [
+          {
+            "threshold": 0.2,
+            "accuracy": 0.8016,
+            "precision": 0.6248,
+            "recall": 0.9014,
+            "f1": 0.738,
+            "tp": 393,
+            "fp": 236,
+            "fn": 43,
+            "tn": 734
+          },
+          {
+            "threshold": 0.25,
+            "accuracy": 0.8186,
+            "precision": 0.6526,
+            "recall": 0.8876,
+            "f1": 0.7522,
+            "tp": 387,
+            "fp": 206,
+            "fn": 49,
+            "tn": 764
+          },
+          {
+            "threshold": 0.3,
+            "accuracy": 0.8257,
+            "precision": 0.6684,
+            "recall": 0.8693,
+            "f1": 0.7557,
+            "tp": 379,
+            "fp": 188,
+            "fn": 57,
+            "tn": 782
+          },
+          {
+            "threshold": 0.35,
+            "accuracy": 0.8414,
+            "precision": 0.6983,
+            "recall": 0.8601,
+            "f1": 0.7708,
+            "tp": 375,
+            "fp": 162,
+            "fn": 61,
+            "tn": 808
+          },
+          {
+            "threshold": 0.4,
+            "accuracy": 0.845,
+            "precision": 0.7146,
+            "recall": 0.8326,
+            "f1": 0.7691,
+            "tp": 363,
+            "fp": 145,
+            "fn": 73,
+            "tn": 825
+          },
+          {
+            "threshold": 0.45,
+            "accuracy": 0.8535,
+            "precision": 0.7396,
+            "recall": 0.8142,
+            "f1": 0.7751,
+            "tp": 355,
+            "fp": 125,
+            "fn": 81,
+            "tn": 845
+          },
+          {
+            "threshold": 0.5,
+            "accuracy": 0.8528,
+            "precision": 0.7495,
+            "recall": 0.789,
+            "f1": 0.7687,
+            "tp": 344,
+            "fp": 115,
+            "fn": 92,
+            "tn": 855
+          },
+          {
+            "threshold": 0.55,
+            "accuracy": 0.8499,
+            "precision": 0.7647,
+            "recall": 0.7454,
+            "f1": 0.7549,
+            "tp": 325,
+            "fp": 100,
+            "fn": 111,
+            "tn": 870
+          },
+          {
+            "threshold": 0.6,
+            "accuracy": 0.8442,
+            "precision": 0.7804,
+            "recall": 0.6927,
+            "f1": 0.7339,
+            "tp": 302,
+            "fp": 85,
+            "fn": 134,
+            "tn": 885
+          },
+          {
+            "threshold": 0.65,
+            "accuracy": 0.8393,
+            "precision": 0.8017,
+            "recall": 0.6399,
+            "f1": 0.7117,
+            "tp": 279,
+            "fp": 69,
+            "fn": 157,
+            "tn": 901
+          },
+          {
+            "threshold": 0.7,
+            "accuracy": 0.83,
+            "precision": 0.8294,
+            "recall": 0.5688,
+            "f1": 0.6748,
+            "tp": 248,
+            "fp": 51,
+            "fn": 188,
+            "tn": 919
+          },
+          {
+            "threshold": 0.75,
+            "accuracy": 0.8122,
+            "precision": 0.8525,
+            "recall": 0.4771,
+            "f1": 0.6118,
+            "tp": 208,
+            "fp": 36,
+            "fn": 228,
+            "tn": 934
+          },
+          {
+            "threshold": 0.8,
+            "accuracy": 0.7788,
+            "precision": 0.8415,
+            "recall": 0.3532,
+            "f1": 0.4976,
+            "tp": 154,
+            "fp": 29,
+            "fn": 282,
+            "tn": 941
+          }
+        ],
+        "feature_importance": [
+          {
+            "feature": "Customer Tenure",
+            "importance_pct": 20.81
+          },
+          {
+            "feature": "Contract Type",
+            "importance_pct": 20.62
+          },
+          {
+            "feature": "Monthly Charges",
+            "importance_pct": 17.96
+          },
+          {
+            "feature": "Internet Service",
+            "importance_pct": 6.94
+          },
+          {
+            "feature": "Total Charges",
+            "importance_pct": 5.86
+          },
+          {
+            "feature": "Online Security",
+            "importance_pct": 5.05
+          },
+          {
+            "feature": "Payment Method",
+            "importance_pct": 4.94
+          },
+          {
+            "feature": "Tech Support",
+            "importance_pct": 3.48
+          },
+          {
+            "feature": "Dependents",
+            "importance_pct": 2.99
+          },
+          {
+            "feature": "Paperless Billing",
+            "importance_pct": 2.39
+          }
+        ]
+      }
+    }
+  },
+  "eda": {
+    "overview": {
+      "total_customers": 7029,
+      "churned_customers": 2181,
+      "retained_customers": 4848,
+      "churn_rate_pct": 31.03,
+      "avg_tenure_months": 31.3,
+      "avg_monthly_charges": 64.76,
+      "total_mrr": 455218.56,
+      "mrr_churned": 168635.36
+    },
+    "by_contract": [
+      {
+        "label": "Month-to-month",
+        "total": 3857,
+        "churned": 2012,
+        "retained": 1845,
+        "churn_rate": 52.2
+      },
+      {
+        "label": "One year",
+        "total": 1437,
+        "churned": 132,
+        "retained": 1305,
+        "churn_rate": 9.2
+      },
+      {
+        "label": "Two year",
+        "total": 1735,
+        "churned": 37,
+        "retained": 1698,
+        "churn_rate": 2.1
+      }
+    ],
+    "by_tenure": [
+      {
+        "label": "0-12 mo",
+        "total": 2100,
+        "churned": 1254,
+        "churn_rate": 59.7,
+        "avg_charges": 64.83
+      },
+      {
+        "label": "13-24 mo",
+        "total": 1162,
+        "churned": 542,
+        "churn_rate": 46.6,
+        "avg_charges": 64.72
+      },
+      {
+        "label": "25-48 mo",
+        "total": 1783,
+        "churned": 312,
+        "churn_rate": 17.5,
+        "avg_charges": 64.68
+      },
+      {
+        "label": "49-72 mo",
+        "total": 1984,
+        "churned": 73,
+        "churn_rate": 3.7,
+        "avg_charges": 64.79
+      }
+    ],
+    "monthly_charges_hist": [
+      {
+        "range": "\u20b915-\u20b930",
+        "churned": 82,
+        "retained": 1365
+      },
+      {
+        "range": "\u20b930-\u20b945",
+        "churned": 46,
+        "retained": 177
+      },
+      {
+        "range": "\u20b945-\u20b960",
+        "churned": 241,
+        "retained": 624
+      },
+      {
+        "range": "\u20b960-\u20b975",
+        "churned": 489,
+        "retained": 1044
+      },
+      {
+        "range": "\u20b975-\u20b990",
+        "churned": 678,
+        "retained": 930
+      },
+      {
+        "range": "\u20b990-\u20b9105",
+        "churned": 591,
+        "retained": 636
+      },
+      {
+        "range": "\u20b9105-\u20b9120",
+        "churned": 54,
+        "retained": 72
+      }
+    ],
+    "by_payment": [
+      {
+        "label": "Electronic check",
+        "total": 2326,
+        "churned": 1085,
+        "churn_rate": 46.6
+      },
+      {
+        "label": "Mailed check",
+        "total": 1563,
+        "churned": 436,
+        "churn_rate": 27.9
+      },
+      {
+        "label": "Bank transfer (automatic)",
+        "total": 1623,
+        "churned": 354,
+        "churn_rate": 21.8
+      },
+      {
+        "label": "Credit card (automatic)",
+        "total": 1517,
+        "churned": 306,
+        "churn_rate": 20.2
+      }
+    ],
+    "by_internet": [
+      {
+        "label": "Fiber optic",
+        "total": 3089,
+        "churned": 1390,
+        "churn_rate": 45.0
+      },
+      {
+        "label": "DSL",
+        "total": 2445,
+        "churned": 709,
+        "churn_rate": 29.0
+      },
+      {
+        "label": "No",
+        "total": 1495,
+        "churned": 82,
+        "churn_rate": 5.5
+      }
+    ]
+  },
+  "watchlist_summary": {
+    "total_accounts": 80,
+    "mrr_at_risk": 5906.43,
+    "mrr_saved": 0.0,
+    "accounts_saved": 0,
+    "open_alerts": 66
+  },
+  "recent_predictions": [
+    {
+      "id": 7,
+      "customer_id": "7590-VHVEG",
+      "model_name": "Logistic Regression",
+      "churn_probability": 95.39,
+      "predicted_label": "Likely to Churn",
+      "risk_tier": "Critical",
+      "monthly_charges": 89.5,
+      "tenure": 4,
+      "contract": "Month-to-month",
+      "top_driver": "Contract Type (+17.4%)",
+      "created_at": "2026-12-11T07:15:13.499582+00:00"
+    },
+    {
+      "id": 6,
+      "customer_id": "7590-VHVEG",
+      "model_name": "Logistic Regression",
+      "churn_probability": 95.39,
+      "predicted_label": "Likely to Churn",
+      "risk_tier": "Critical",
+      "monthly_charges": 89.5,
+      "tenure": 4,
+      "contract": "Month-to-month",
+      "top_driver": "Contract Type (+17.4%)",
+      "created_at": "2026-12-11T07:11:28.742186+00:00"
+    },
+    {
+      "id": 5,
+      "customer_id": "7590-VHVEG",
+      "model_name": "Logistic Regression",
+      "churn_probability": 95.39,
+      "predicted_label": "Likely to Churn",
+      "risk_tier": "Critical",
+      "monthly_charges": 89.5,
+      "tenure": 4,
+      "contract": "Month-to-month",
+      "top_driver": "Contract Type (+17.4%)",
+      "created_at": "2026-12-11T07:10:40.346204+00:00"
+    }
+  ]
+}

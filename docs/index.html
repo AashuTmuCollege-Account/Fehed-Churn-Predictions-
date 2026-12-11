@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Customer Churn Intelligence</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="global-nav">
+      <div class="nav-inner">
+        <a class="brand" href="#overview">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
+              <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="2" />
+              <circle cx="8" cy="8" r="2.2" fill="currentColor" />
+            </svg>
+          </span>
+          <span>Churn Intelligence</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#overview" class="active">Overview</a>
+          <a href="#predict">Predict</a>
+          <a href="#explorer">Explorer</a>
+          <a href="#models">Models</a>
+          <a href="#retention">Retention</a>
+          <a href="#batch">Batch CSV</a>
+        </nav>
+
+        <div class="nav-right">
+          <button
+            type="button"
+            class="theme-toggle"
+            id="theme-toggle"
+            aria-label="Toggle dark mode"
+            title="Switch Light / Dark appearance"
+          >
+            <span id="theme-icon" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
+                <path
+                  d="M13.5 10.2A5.8 5.8 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7Z"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+            <span id="theme-label">Dark</span>
+          </button>
+
+          <div class="nav-status" title="Active production classifier">
+            <span class="status-dot"></span>
+            <span id="nav-active-model">Loading model...</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Overview Hero -->
+      <section id="overview" class="band band-white hero">
+        <div class="container">
+          <p class="eyebrow">Customer Churn Intelligence</p>
+          <h1>Predict attrition. Protect recurring revenue.</h1>
+          <p class="hero-sub">
+            A machine learning platform built with Python, Scikit-learn, and SQLite.
+            Inspect historical churn patterns, benchmark four classifiers without data leakage,
+            and simulate retention offers before customers leave.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#predict">Score a Customer</a>
+            <a class="link-arrow" href="#models">View measured benchmarks &rsaquo;</a>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="kpi-tile">
+              <div class="kpi-label">Cleaned Customer Records</div>
+              <div class="kpi-value tabular" id="kpi-total-records">—</div>
+              <div class="kpi-note" id="kpi-cleaning-note">Checking audit...</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-label">Historical Churn Rate</div>
+              <div class="kpi-value tabular" id="kpi-churn-rate">—</div>
+              <div class="kpi-note" id="kpi-churn-counts">—</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-label">Optimal Model ROC-AUC</div>
+              <div class="kpi-value tabular" id="kpi-best-auc">—</div>
+              <div class="kpi-note" id="kpi-best-model">—</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-label">Active Watchlist MRR at Risk</div>
+              <div class="kpi-value tabular" id="kpi-mrr-risk">—</div>
+              <div class="kpi-note" id="kpi-open-alerts">—</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Single Customer Predictor & What-If Simulator -->
+      <section id="predict" class="band band-gray">
+        <div class="container">
+          <div class="section-header">
+            <p class="eyebrow">Live Inference &amp; Explainability</p>
+            <h2>Evaluate individual churn risk in real time.</h2>
+            <p>
+              Adjust customer tenure, contract terms, and subscribed services to run live
+              classification, inspect per-feature attributions, and test retention interventions.
+            </p>
+          </div>
+
+          <div class="predictor-grid">
+            <!-- Left Form -->
+            <div class="card">
+              <h3 class="card-title">Customer Profile</h3>
+              <p class="card-sub">Load a real-world archetype or configure attributes manually.</p>
+
+              <div class="preset-row" id="preset-buttons">
+                <button type="button" class="chip-btn active" data-preset="high_risk">High-Risk Fiber</button>
+                <button type="button" class="chip-btn" data-preset="new_signup">New Onboarding</button>
+                <button type="button" class="chip-btn" data-preset="loyal_annual">Loyal Two-Year</button>
+                <button type="button" class="chip-btn" data-preset="senior_check">Senior E-Check</button>
+              </div>
+
+              <div class="field">
+                <label>Classification Model</label>
+                <div class="segmented" id="model-segmented">
+                  <button type="button" data-model="logistic_regression">Logistic Reg.</button>
+                  <button type="button" data-model="decision_tree">Decision Tree</button>
+                  <button type="button" data-model="random_forest">Random Forest</button>
+                  <button type="button" data-model="gradient_boosting">Grad. Boosting</button>
+                </div>
+              </div>
+
+              <form id="predict-form" class="form-grid">
+                <div class="field">
+                  <label for="f-customer-id">Customer ID</label>
+                  <input id="f-customer-id" type="text" value="7590-VHVEG" />
+                </div>
+
+                <div class="field">
+                  <label for="f-contract">Contract Type</label>
+                  <select id="f-contract">
+                    <option value="Month-to-month">Month-to-month</option>
+                    <option value="One year">One year</option>
+                    <option value="Two year">Two year</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="f-tenure">Tenure <strong class="tabular" id="lbl-tenure">4 months</strong></label>
+                  <input id="f-tenure" type="range" min="0" max="72" value="4" />
+                </div>
+
+                <div class="field">
+                  <label for="f-monthly">Monthly Charges <strong class="tabular" id="lbl-monthly">₹89.50</strong></label>
+                  <input id="f-monthly" type="range" min="18" max="120" step="0.5" value="89.5" />
+                </div>
+
+                <div class="field">
+                  <label for="f-internet">Internet Service</label>
+                  <select id="f-internet">
+                    <option value="Fiber optic">Fiber optic</option>
+                    <option value="DSL">DSL</option>
+                    <option value="No">No</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="f-payment">Payment Method</label>
+                  <select id="f-payment">
+                    <option value="Electronic check">Electronic check</option>
+                    <option value="Mailed check">Mailed check</option>
+                    <option value="Bank transfer (automatic)">Bank transfer (automatic)</option>
+                    <option value="Credit card (automatic)">Credit card (automatic)</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="f-security">Online Security</label>
+                  <select id="f-security">
+                    <option value="No">No</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No internet service">No internet service</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="f-support">Tech Support</label>
+                  <select id="f-support">
+                    <option value="No">No</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No internet service">No internet service</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="f-backup">Online Backup</label>
+                  <select id="f-backup">
+                    <option value="No">No</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No internet service">No internet service</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="f-protection">Device Protection</label>
+                  <select id="f-protection">
+                    <option value="No">No</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No internet service">No internet service</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="f-tv">Streaming TV</label>
+                  <select id="f-tv">
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                    <option value="No internet service">No internet service</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="f-movies">Streaming Movies</label>
+                  <select id="f-movies">
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                    <option value="No internet service">No internet service</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="f-paperless">Paperless Billing</label>
+                  <select id="f-paperless">
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="f-senior">Senior Citizen</label>
+                  <select id="f-senior">
+                    <option value="0">No</option>
+                    <option value="1">Yes</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="f-partner">Partner</label>
+                  <select id="f-partner">
+                    <option value="No">No</option>
+                    <option value="Yes">Yes</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="f-dependents">Dependents</label>
+                  <select id="f-dependents">
+                    <option value="No">No</option>
+                    <option value="Yes">Yes</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="f-phone">Phone Service</label>
+                  <select id="f-phone">
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="f-lines">Multiple Lines</label>
+                  <select id="f-lines">
+                    <option value="No">No</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No phone service">No phone service</option>
+                  </select>
+                </div>
+
+                <div class="field field-full">
+                  <div class="form-footer">
+                    <label class="checkbox-inline">
+                      <input type="checkbox" id="f-save-watchlist" checked />
+                      <span>Log prediction &amp; sync to Watchlist (SQLite)</span>
+                    </label>
+                    <button type="submit" class="btn btn-primary" id="btn-run-predict">
+                      Run Churn Prediction
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+
+            <!-- Right Prediction Output -->
+            <div class="card">
+              <div class="result-header">
+                <div class="gauge-wrap">
+                  <svg width="132" height="132" viewBox="0 0 132 132">
+                    <circle
+                      cx="66"
+                      cy="66"
+                      r="54"
+                      fill="none"
+                      stroke="var(--chart-track)"
+                      stroke-width="10"
+                    />
+                    <circle
+                      id="gauge-arc"
+                      cx="66"
+                      cy="66"
+                      r="54"
+                      fill="none"
+                      stroke="var(--accent)"
+                      stroke-width="10"
+                      stroke-linecap="round"
+                      stroke-dasharray="339.29"
+                      stroke-dashoffset="339.29"
+                      transform="rotate(-90 66 66)"
+                      style="transition: stroke-dashoffset 450ms cubic-bezier(0.22,1,0.36,1), stroke 250ms ease;"
+                    />
+                  </svg>
+                  <div class="gauge-center">
+                    <span class="gauge-pct tabular" id="res-prob">—</span>
+                    <span class="gauge-caption">Churn Risk</span>
+                  </div>
+                </div>
+
+                <div>
+                  <span class="tier-pill tier-low" id="res-tier">—</span>
+                  <h3 class="result-verdict" id="res-verdict">Awaiting prediction</h3>
+                  <div class="result-meta tabular" id="res-meta">
+                    Select attributes and click Run Churn Prediction.
+                  </div>
+                </div>
+              </div>
+
+              <div class="subblock">
+                <h4 class="subblock-title">Explainable Risk Drivers (Local Attribution)</h4>
+                <div class="driver-list" id="res-drivers"></div>
+              </div>
+
+              <div class="subblock">
+                <h4 class="subblock-title">What-If Retention Offer Simulator</h4>
+                <div class="offer-list" id="res-offers"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Exploratory Data Analysis -->
+      <section id="explorer" class="band band-white">
+        <div class="container">
+          <div class="section-header">
+            <p class="eyebrow">Exploratory Data Analysis</p>
+            <h2>Where customer attrition concentrates.</h2>
+            <p>
+              Charts computed directly from the sanitized customer dataset—revealing how contract
+              duration, tenure cohorts, billing amount, and payment friction correlate with churn.
+            </p>
+          </div>
+
+          <div class="eda-grid">
+            <div class="card card-soft">
+              <h3 class="card-title">Churn Rate by Contract Type</h3>
+              <p class="card-sub">Month-to-month subscriptions show the sharpest attrition exposure.</p>
+              <div class="chart-box" id="chart-contract"></div>
+            </div>
+
+            <div class="card card-soft">
+              <h3 class="card-title">Tenure Cohort Attrition Curve</h3>
+              <p class="card-sub">Churn declines steadily as customer tenure matures beyond 24 months.</p>
+              <div class="chart-box" id="chart-tenure"></div>
+            </div>
+
+            <div class="card card-soft">
+              <h3 class="card-title">Monthly Charges Distribution</h3>
+              <p class="card-sub">Churned vs. retained accounts across monthly billing tiers.</p>
+              <div class="chart-box" id="chart-charges"></div>
+            </div>
+
+            <div class="card card-soft">
+              <h3 class="card-title">Payment Method &amp; Internet Service</h3>
+              <p class="card-sub">Measured churn percentage by billing channel and connectivity tier.</p>
+              <div class="chart-box" id="chart-segments"></div>
+            </div>
+          </div>
+
+          <div class="audit-bar" id="audit-bar">
+            <div class="audit-item">
+              <span>Raw Input Rows</span>
+              <strong class="tabular" id="audit-raw">—</strong>
+            </div>
+            <div class="audit-item">
+              <span>Duplicates Removed</span>
+              <strong class="tabular" id="audit-dups">—</strong>
+            </div>
+            <div class="audit-item">
+              <span>Missing Values Imputed</span>
+              <strong class="tabular" id="audit-missing">—</strong>
+            </div>
+            <div class="audit-item">
+              <span>Leakage-Free Train / Test</span>
+              <strong class="tabular" id="audit-split">—</strong>
+            </div>
+            <div class="audit-item">
+              <span>Pipeline Encoding</span>
+              <strong id="audit-pipeline">OneHot + StandardScaler</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Model Evaluation & Benchmarks -->
+      <section id="models" class="band band-gray">
+        <div class="container">
+          <div class="section-header">
+            <p class="eyebrow">Model Comparison &amp; Diagnostics</p>
+            <h2>Empirical scores on held-out test records.</h2>
+            <p>
+              Every classifier uses an identical stratified train/test split with preprocessing
+              fitted strictly on training folds. Click any model row to inspect its diagnostics.
+            </p>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>Role</th>
+                  <th>Accuracy</th>
+                  <th>Precision</th>
+                  <th>Recall</th>
+                  <th>F1-Score</th>
+                  <th>ROC-AUC</th>
+                  <th>5-Fold CV F1</th>
+                </tr>
+              </thead>
+              <tbody id="models-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="toolbar-row">
+            <div class="toolbar-controls">
+              <label for="retrain-split" style="font-size:13px;color:var(--ink-secondary);font-weight:500;">
+                Holdout Test Split
+              </label>
+              <select id="retrain-split" class="inline-select">
+                <option value="0.15">15% Test / 85% Train</option>
+                <option value="0.20" selected>20% Test / 80% Train</option>
+                <option value="0.25">25% Test / 75% Train</option>
+                <option value="0.30">30% Test / 70% Train</option>
+              </select>
+              <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+                <span>Upload Custom Training CSV</span>
+                <input id="retrain-file" type="file" accept=".csv" hidden />
+              </label>
+              <span id="retrain-file-name" style="font-size:12px;color:var(--ink-secondary);"></span>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-retrain">
+              Retrain All 4 Models
+            </button>
+          </div>
+
+          <div class="inspector-grid">
+            <div class="card">
+              <h3 class="card-title" id="cm-title">Confusion Matrix &amp; Threshold Trade-off</h3>
+              <p class="card-sub">
+                Tune the probability threshold to balance missed churners (FN) vs. unnecessary offers (FP).
+              </p>
+
+              <div class="field">
+                <label for="threshold-slider">
+                  Decision Threshold
+                  <strong class="tabular" id="lbl-threshold">0.50</strong>
+                </label>
+                <input id="threshold-slider" type="range" min="0.20" max="0.80" step="0.05" value="0.50" />
+              </div>
+
+              <div class="result-meta tabular" id="threshold-metrics" style="margin-top:8px;"></div>
+
+              <div class="cm-grid" id="cm-grid"></div>
+            </div>
+
+            <div class="card">
+              <h3 class="card-title">ROC Curve Comparison &amp; Global Drivers</h3>
+              <p class="card-sub">True positive rate vs. false positive rate across all four models.</p>
+              <div class="chart-box" id="chart-roc"></div>
+              <div class="subblock" style="margin-top:16px;">
+                <h4 class="subblock-title" id="global-imp-title">Top Global Churn Drivers</h4>
+                <div class="driver-list" id="global-importance-list"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Retention Watchlist CRM -->
+      <section id="retention" class="band band-white">
+        <div class="container">
+          <div class="section-header">
+            <p class="eyebrow">Retention Operations (SQLite)</p>
+            <h2>Prioritized watchlist &amp; intervention log.</h2>
+            <p>
+              High-risk accounts persisted in SQLite. Record retention actions, update account
+              outcomes, and track recurring revenue saved.
+            </p>
+          </div>
+
+          <div class="kpi-strip" style="margin-bottom:24px;">
+            <div class="kpi-tile">
+              <div class="kpi-label">Watchlist Accounts</div>
+              <div class="kpi-value tabular" id="wl-total">—</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-label">Open Churn Alerts</div>
+              <div class="kpi-value tabular" id="wl-alerts">—</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-label">Accounts Saved</div>
+              <div class="kpi-value tabular" id="wl-saved">—</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-label">Monthly Revenue Saved</div>
+              <div class="kpi-value tabular" id="wl-mrr-saved">—</div>
+            </div>
+          </div>
+
+          <div class="filter-bar">
+            <div class="preset-row" id="wl-filters" style="margin-bottom:0;">
+              <button type="button" class="chip-btn active" data-risk="All">All Tiers</button>
+              <button type="button" class="chip-btn" data-risk="Critical">Critical</button>
+              <button type="button" class="chip-btn" data-risk="High">High</button>
+              <button type="button" class="chip-btn" data-risk="Moderate">Moderate</button>
+              <button type="button" class="chip-btn" data-risk="Low">Low</button>
+            </div>
+            <input
+              type="search"
+              id="wl-search"
+              class="search-input"
+              placeholder="Search ID, contract, or service..."
+            />
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Customer ID</th>
+                  <th>Contract &amp; Service</th>
+                  <th>Tenure</th>
+                  <th>Monthly</th>
+                  <th>Churn Risk</th>
+                  <th>Status</th>
+                  <th>Retention Action</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="watchlist-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Batch CSV Scoring -->
+      <section id="batch" class="band band-gray">
+        <div class="container">
+          <div class="section-header">
+            <p class="eyebrow">Batch Scoring Pipeline</p>
+            <h2>Score entire customer exports at once.</h2>
+            <p>
+              Upload a CSV of customer records to run batch classification and export a prioritized
+              retention list with predicted probabilities and annualized revenue at risk.
+            </p>
+          </div>
+
+          <div class="dropzone" id="batch-dropzone">
+            <p style="margin:0 0 8px;font-size:17px;font-weight:600;">
+              Drop a customer CSV file here, or select from disk
+            </p>
+            <p style="margin:0 0 18px;font-size:13px;color:var(--ink-secondary);">
+              Uses the exact saved preprocessing pipeline and active classifier.
+            </p>
+            <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+              <label class="btn btn-primary btn-sm" style="cursor:pointer;">
+                <span>Select CSV File</span>
+                <input id="batch-file" type="file" accept=".csv" hidden />
+              </label>
+              <a class="btn btn-secondary btn-sm" href="./data/sample_customers_to_score.csv" download="sample_customers_to_score.csv">
+                Download Sample CSV Template
+              </a>
+            </div>
+          </div>
+
+          <div id="batch-results" style="display:none;margin-top:24px;">
+            <div class="toolbar-row" style="margin-top:0;margin-bottom:16px;">
+              <div class="toolbar-controls tabular" id="batch-summary-text" style="font-size:14px;"></div>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-download-batch">
+                Download Scored CSV
+              </button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Customer ID</th>
+                    <th>Contract</th>
+                    <th>Tenure</th>
+                    <th>Monthly Charges</th>
+                    <th>Churn Probability</th>
+                    <th>Risk Tier</th>
+                    <th>Annual Revenue at Risk</th>
+                  </tr>
+                </thead>
+                <tbody id="batch-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div>
+          <strong style="color:var(--ink-primary);">Customer Churn Intelligence</strong>
+          <div style="margin-top:4px;">
+            Academic &amp; Real-World ML Implementation &middot; Mohd Fehad (TCA2468348) &middot; BCA 5th Semester, TMU
+          </div>
+        </div>
+        <div class="footer-specs">
+          <span>Python 3.12 &middot; Scikit-learn &middot; Flask</span>
+          <span>SQLite Retention Store</span>
+          <span>HTML5 &middot; CSS3 &middot; ES6+</span>
+        </div>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>
